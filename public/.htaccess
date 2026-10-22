@@ -9,6 +9,11 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # URL de la web anterior que Google tiene indexada (petición del cliente,
+  # 2026-10-22). Va antes que las demás reglas para llegar en un solo salto a la
+  # dirección final, con https y www
+  RewriteRule ^reparacion-de-cierres-metalicos-madrid/?$ https://www.cerrajerosmadrid.madrid/servicios/reparacion-cierres-metalicos-madrid/ [R=301,L]
+
   # Versión canónica con www (evita contenido duplicado). Va primero y ya hacia
   # https, para que http://cerrajerosmadrid.madrid llegue con una sola
   # redirección y no con dos. Solo actúa sobre el dominio sin www: un subdominio

@@ -249,6 +249,17 @@ const faqs = [
         </p>
         <a class="enlace" href="/servicios/instalacion-de-cerrojos-madrid/">Instalación de cerrojos de seguridad en Madrid →</a>
       </section>
+
+      <!-- Resumen con frases del texto del cliente para la página de cierres (2026-10-22) -->
+      <section class="tramo servicio" id="reparacion-de-cierres-metalicos" aria-labelledby="cierres-titulo">
+        <p class="rotulo">Comercios y garajes</p>
+        <h2 class="seccion__titulo" id="cierres-titulo">Reparación de Cierres Metálicos</h2>
+        <p class="servicio__texto">
+          Si la persiana metálica de tu negocio no sube, no baja o se ha quedado atascada a la mitad, acudimos de inmediato y
+          lo dejamos arreglado en el acto, sea manual o motorizada.
+        </p>
+        <a class="enlace" href="/servicios/reparacion-cierres-metalicos-madrid/">Reparación de cierres metálicos en Madrid →</a>
+      </section>
     </div>
   </div>
 
@@ -541,6 +552,7 @@ const faqs = [
     color: var(--obsidiana);
   }
 
+  /* Los servicios con página propia: dos columnas y, con sitio, tres */
   .servicios__par {
     display: grid;
   }
@@ -548,7 +560,22 @@ const faqs = [
   @media (min-width: 900px) {
     .servicios__par {
       grid-template-columns: 1fr 1fr;
-      gap: 4rem;
+      gap: 0 4rem;
+    }
+
+    .servicios__par > :nth-child(3):last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1150px) {
+    .servicios__par {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 3.5rem;
+    }
+
+    .servicios__par > :nth-child(3):last-child {
+      grid-column: auto;
     }
   }
 

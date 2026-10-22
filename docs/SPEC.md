@@ -1378,6 +1378,8 @@ Fotos y casos reales: colección `casos` (§37). Información de barrios y de ca
 
 Decisión del cliente: no se contemplan redirecciones. No implementar mapa de 301 ni nada relacionado.
 
+**Excepción (cliente, 2026-10-22):** la página de la web anterior `/reparacion-de-cierres-metalicos-madrid/`, que Google tiene indexada, redirige con 301 a la nueva `/servicios/reparacion-cierres-metalicos-madrid/` (`public/.htaccess`).
+
 ---
 
 # 32. COMPONENTES PRINCIPALES
