@@ -29,7 +29,7 @@ Si tu local o garaje no puede abrir ni cerrar, no hace falta que te leas todo es
   <figcaption>La cerradura de un cierre metálico, con sus llaves. <span class="credito">Foto realizada por el equipo de OpenServi</span></figcaption>
 </figure>
 
-Los cierres comerciales y de garaje soportan un uso diario intenso i sufren un desgaste mecánico constante. Las incidencias más habituales que resolvemos en el día a día son:
+Los cierres comerciales y de garaje soportan un uso diario intenso y sufren un desgaste mecánico constante. Las incidencias más habituales que resolvemos en el día a día son:
 
 - **Muelle roto o descompensado:** El cierre pesa muchísimo, cae de golpe o resulta imposible subirlo manualmente.
 - **Fallo en el motor o cuadro de maniobras:** La persiana no responde al mando a distancia, a la llave de contacto o se queda bloqueada a mitad de recorrido.
@@ -43,20 +43,20 @@ Sí, podríamos ponernos a listar que si cierres de concha, de lama ciega, micro
 
 Pero no te vamos a aburrir con un catálogo técnico que ahora mismo no te sirve de nada. Lo que a ti te importa en este momento es muy sencillo: si se ha roto, no sube, no baja o se ha quedado atascado a la mitad, te lo solucionamos rápidamente, que es lo que realmente quieres y necesitas.
 
-Sea cual sea el modelo, material o sistema de tu persiana (manual o motorizada), llevamos en nuestros vehículos herramientas i repuestos compatibles para dejarlo arreglado en el acto.
+Sea cual sea el modelo, material o sistema de tu persiana (manual o motorizada), llevamos en nuestros vehículos herramientas y repuestos compatibles para dejarlo arreglado en el acto.
 
 ## Instalación, mantenimiento y reparación de cierres metálicos
 
-En OpenServi no solo actuamos en situaciones de emergencia. Ofrecemos un servicio integral para garantizar la seguridad i el buen funcionamiento de los accesos a tu negocio o propiedad:
+En OpenServi no solo actuamos en situaciones de emergencia. Ofrecemos un servicio integral para garantizar la seguridad y el buen funcionamiento de los accesos a tu negocio o propiedad:
 
-- **Reparación urgente de persianas comerciales y garajes:** Asistencia rápida para resolver bloqueos en locales, naves industriales i garajes comunitarios.
-- **Mantenimiento preventivo:** Revisión de muelles, engrase de guías, ajuste de motores i cambio de piezas desgastadas para evitar averías graves que te obliguen a cerrar el negocio por sorpresa.
-- **Instalación y automatización de cierres:** Motorizamos persianas manuales antiguas para mayor comodidad i sustituimos cierres deteriorados por sistemas modernos de alta seguridad.
+- **Reparación urgente de persianas comerciales y garajes:** Asistencia rápida para resolver bloqueos en locales, naves industriales y garajes comunitarios.
+- **Mantenimiento preventivo:** Revisión de muelles, engrase de guías, ajuste de motores y cambio de piezas desgastadas para evitar averías graves que te obliguen a cerrar el negocio por sorpresa.
+- **Instalación y automatización de cierres:** Motorizamos persianas manuales antiguas para mayor comodidad y sustituimos cierres deteriorados por sistemas modernos de alta seguridad.
 
 ## ¿Tu persiana metálica se ha bloqueado? Llámanos ahora
 
 No dejes que una persiana atascada paralice tu jornada de trabajo ni ponga en riesgo la seguridad de tu mercancía.
 
-En OpenServi contamos con técnicos especialistas en reparación de cierres metálicos en Madrid equipados para darte una solución rápida, transparente i al precio justo.
+En OpenServi contamos con técnicos especialistas en reparación de cierres metálicos en Madrid equipados para darte una solución rápida, transparente y al precio justo.
 
-[Llama ahora al teléfono de contacto](tel:+34912918462), dinos en qué zona te encuentras i enviamos a un profesional para reabrir o asegurar tu local de inmediato.
+[Llama ahora al teléfono de contacto](tel:+34912918462), dinos en qué zona te encuentras y enviamos a un profesional para reabrir o asegurar tu local de inmediato.
