@@ -38,7 +38,7 @@ Cerrajeros en Prosperidad a cualquier hora del día o de la noche: si te has que
 
 Prosperidad tiene fecha de nacimiento: el 14 de diciembre de 1862, cuando Próspero Soynard empezó a vender parcelas de una finca a las afueras de Madrid. De él viene el nombre del barrio. Y las primeras parcelas no las compraron banqueros, sino un albañil y un carpintero. Gente que sabía trabajar con las manos. Nos cae bien la historia, qué quieres que te digamos.
 
-Hoy la Prospe es otra cosa, claro. Es el barrio que queda entre Príncipe de Vergara, López de Hoyos, la avenida de América y la M-30, con sus calles de siempre, como Clara del Rey o Canillas, y con López de Hoyos haciendo de frontera con Ciudad Jardín y de calle de comercios de toda la vida, cada uno con su persiana metálica.
+Hoy la Prospe es otra cosa, claro. Es el barrio que queda entre Príncipe de Vergara, María de Molina y la avenida de América, la M-30 y López de Hoyos, con sus calles de siempre, como Clara del Rey o Canillas. López de Hoyos, que en buena parte lo separa de Ciudad Jardín, es la calle de comercios de toda la vida, cada uno con su persiana metálica.
 
 Como cerrajeros en Prosperidad nos ocupamos de todo lo que tenga que ver con una puerta o una cerradura: te abrimos cuando las llaves se quedan dentro, cambiamos el bombín o la cerradura completa, ponemos cerrojos de seguridad y arreglamos las persianas metálicas de los comercios. Llevamos desde 2017 trabajando como unión de cerrajeros, sin intermediarios que se queden una comisión.
 
