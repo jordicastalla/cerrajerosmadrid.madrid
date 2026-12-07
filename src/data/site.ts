@@ -54,9 +54,17 @@ export const site = {
    * Solo para las páginas legales y el pie.
    */
   legal: {
+    /**
+     * TODO-CLIENTE: es el nombre comercial. El NIF es de persona física, así que
+     * la LSSI (art. 10) pide también el nombre y apellidos del titular.
+     */
     titular: 'CerrajerosMadrid.Madrid',
-    /** TODO-CLIENTE: NIF del titular. Si se añade, aparece en el aviso legal, la privacidad y el pie. */
-    nif: null as string | null,
+    /**
+     * NIF del titular (facilitado por el cliente, 2026-12-07). Es de persona
+     * física: sale en el aviso legal y en la privacidad, no en el pie, para no
+     * repetir un dato personal en todas las páginas.
+     */
+    nif: '47455514M' as string | null,
     domicilio: 'Calle Benito Gutiérrez 17, 28008 Madrid',
     calle: 'Calle Benito Gutiérrez 17',
     cp: '28008',

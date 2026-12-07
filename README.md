@@ -60,4 +60,4 @@ Si se marca `ready` sin cumplirlo, el build falla y dice qué falta.
 ## Pendiente del cliente
 
 - Decidir qué dirección se publica en schema.org (por defecto, ninguna).
-- NIF del titular para el aviso legal (`src/data/site.ts`, `legal.nif`).
+- Nombre y apellidos del titular para el aviso legal: el NIF (ya publicado) es de persona física (`src/data/site.ts`, `legal.titular`).
