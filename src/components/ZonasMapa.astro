@@ -25,13 +25,16 @@ const dirs = {
   sureste: { u: [r2, r2], lado: 'der', inicio: 1, paso: PASO },
 } as const;
 
-const estaciones = localidades.map((l) => {
-  const d = dirs[l.data.grupoMapa];
-  const k = l.data.ordenMapa + d.inicio;
+// Solo las zonas con cerrajero propio tienen sitio en el mapa (los barrios de Madrid, no)
+const estaciones = localidades.flatMap((l) => {
+  const { grupoMapa, ordenMapa } = l.data;
+  if (!grupoMapa || !ordenMapa) return [];
+  const d = dirs[grupoMapa];
+  const k = ordenMapa + d.inicio;
   return {
     id: l.id,
     nombre: l.data.nombre,
-    grupo: l.data.grupoMapa,
+    grupo: grupoMapa,
     ready: l.data.status === 'ready',
     x: C.x + d.u[0] * d.paso * k,
     y: C.y + d.u[1] * d.paso * k,

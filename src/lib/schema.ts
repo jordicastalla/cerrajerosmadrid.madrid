@@ -8,14 +8,22 @@ import { site, absoluta } from '@data/site';
 
 export const ID_NEGOCIO = absoluta('/#business');
 
-type Zona = { '@type': 'City' | 'AdministrativeArea'; name: string };
+/** Zona atendida: municipio (City) o barrio/distrito de Madrid capital (Place dentro de Madrid) */
+export interface ZonaSchema {
+  nombre: string;
+  dentroDeMadrid?: boolean;
+}
+
+const MADRID = { '@type': 'City', name: 'Madrid' } as const;
+
+export const lugar = (z: ZonaSchema) =>
+  z.dentroDeMadrid
+    ? { '@type': 'Place' as const, name: z.nombre, containedInPlace: MADRID }
+    : { '@type': 'City' as const, name: z.nombre };
 
 /** Entidad completa del negocio: solo en la Home */
-export function negocio(zonasReady: string[]) {
-  const areaServed: Zona[] = [
-    { '@type': 'AdministrativeArea', name: 'Madrid' },
-    ...zonasReady.map((name) => ({ '@type': 'City' as const, name })),
-  ];
+export function negocio(zonasReady: ZonaSchema[]) {
+  const areaServed = [{ '@type': 'AdministrativeArea' as const, name: 'Madrid' }, ...zonasReady.map(lugar)];
 
   return {
     '@context': 'https://schema.org',
@@ -74,7 +82,7 @@ export function sitioWeb() {
   };
 }
 
-export function servicio(opts: { nombre: string; descripcion: string; ruta: string; area?: string }) {
+export function servicio(opts: { nombre: string; descripcion: string; ruta: string; area?: string; areaEnMadrid?: boolean }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -85,7 +93,7 @@ export function servicio(opts: { nombre: string; descripcion: string; ruta: stri
     url: absoluta(opts.ruta),
     provider: { '@id': ID_NEGOCIO },
     areaServed: opts.area
-      ? { '@type': 'City', name: opts.area }
+      ? lugar({ nombre: opts.area, dentroDeMadrid: opts.areaEnMadrid })
       : { '@type': 'AdministrativeArea', name: 'Madrid' },
   };
 }

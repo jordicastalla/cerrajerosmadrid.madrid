@@ -78,5 +78,8 @@ export const site = {
 
 export const telHref = `tel:${site.telefonoLink}`;
 
+/** Página de Apertura de puertas (antes, la sección /#apertura-de-puertas de la Home) */
+export const rutaApertura = '/servicios/apertura-de-puertas-madrid/';
+
 /** URL absoluta a partir de una ruta del sitio */
 export const absoluta = (ruta: string) => new URL(ruta, site.dominio).toString();

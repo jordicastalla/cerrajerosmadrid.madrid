@@ -20,7 +20,6 @@ const { ruta } = Astro.props;
 const fichas = (await getCollection('servicios', (s) => s.data.status === 'ready')).sort((a, b) => a.data.orden - b.data.orden);
 
 const servicios = [
-  { href: '/#apertura-de-puertas', nombre: 'Apertura de puertas' },
   ...fichas.map((s) => ({ href: `/servicios/${s.id}/`, nombre: s.data.titulo })),
   { href: '/#cerrajero-urgente-24-horas', nombre: 'Cerrajero urgente 24 horas' },
 ];

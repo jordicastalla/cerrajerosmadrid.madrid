@@ -18,7 +18,8 @@ import KeyCutDivider from '@components/KeyCutDivider.astro';
 import Skyline from '@components/marca/Skyline.astro';
 // Marca de agua de la portada: es el elemento LCP, así que se precarga (?url = el mismo archivo que pide el CSS)
 import marcaAguaAvif from '@/assets/marca/skyline-linea.avif?url';
-import { site, telHref } from '@data/site';
+import { site, telHref, rutaApertura } from '@data/site';
+import { tienePagina } from '@lib/gate';
 import emblema from '@/assets/marca/emblema.webp';
 import cierrePersiana from '@/assets/home/cierre-persiana.webp';
 
@@ -26,6 +27,10 @@ import cierrePersiana from '@/assets/home/cierre-persiana.webp';
 const emblemaPortada = await getImage({ src: emblema, width: 352, densities: [1, 2] });
 
 const localidades = await getCollection('localidades', (l) => l.data.cerrajeroPropio);
+// Barrios de Madrid capital atendidos desde la sede: no van en el mapa de zonas, sino debajo
+const barriosMadrid = (
+  await getCollection('localidades', (l) => !l.data.cerrajeroPropio && tienePagina(l) && l.data.status === 'ready')
+).sort((a, b) => (a.data.tipoPresencia === 'sede' ? -1 : b.data.tipoPresencia === 'sede' ? 1 : a.data.nombre.localeCompare(b.data.nombre, 'es')));
 
 // «¿Por qué elegir el concepto OpenServi?» y «¿Buscas un cerrajero cerca?»: textos del cliente (v2.5)
 const porque = [
@@ -73,7 +78,10 @@ const pasosCerca = [
     texto: 'Asignamos al técnico que se encuentre más próximo a tu calle para abrir tu puerta sin esperas innecesarias.',
   },
 ] as const;
-const zonasReady = localidades.filter((l) => l.data.status === 'ready').map((l) => l.data.nombre);
+const zonasReady = [...localidades.filter((l) => l.data.status === 'ready'), ...barriosMadrid].map((l) => ({
+  nombre: l.data.nombre,
+  dentroDeMadrid: l.data.dentroDeMadrid,
+}));
 
 const faqs = [
   // Pregunta y respuesta aportadas por el cliente (2026-10-06): el tiempo medio es dato de la empresa
@@ -215,6 +223,7 @@ const faqs = [
           </p>
           <p>Antes de abrir te pedimos que acredites de forma razonable tu relación con la vivienda o el local.</p>
         </div>
+        <a class="enlace servicio__enlace" href={rutaApertura}>Apertura de puertas en Madrid →</a>
       </div>
       <div class="tarjeta servicio__ficha">
         <h3>Qué abrimos</h3>
@@ -373,6 +382,22 @@ const faqs = [
         <ZonasMapa localidades={localidades} />
         <MapaCargaBajoDemanda />
       </div>
+      {
+        barriosMadrid.length > 0 && (
+          <p class="zonas__barrios">
+            En Madrid capital:{' '}
+            {barriosMadrid.map((b, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a class="enlace" href={`/cerrajeros/${b.id}/`}>
+                  Cerrajeros en {b.data.nombre}
+                </a>
+                {b.data.tipoPresencia === 'sede' && ' (nuestra sede)'}
+              </>
+            ))}
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -534,6 +559,10 @@ const faqs = [
       grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.6fr);
       gap: 4rem;
     }
+  }
+
+  .servicio__enlace {
+    margin-top: 1.4rem;
   }
 
   .servicio__ficha h3 {
@@ -798,6 +827,11 @@ const faqs = [
   }
 
   .zonas__entrada strong {
+    color: var(--plata);
+  }
+
+  .zonas__barrios {
+    margin-top: 1.75rem;
     color: var(--plata);
   }
 </style>

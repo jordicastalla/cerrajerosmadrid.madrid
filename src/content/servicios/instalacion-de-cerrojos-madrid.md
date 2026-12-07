@@ -14,7 +14,7 @@ proceso:
   - Comprobamos que cierra y abre bien y te entregamos las llaves.
   - Recibes la factura con la garantía por escrito.
 tiposDeCaso: [cerrojo, alta-seguridad]
-relacionados: [cambio-de-cerraduras-madrid, reparacion-cierres-metalicos-madrid]
+relacionados: [apertura-de-puertas-madrid, cambio-de-cerraduras-madrid, reparacion-cierres-metalicos-madrid]
 orden: 2
 updatedAt: 2026-10-07
 ---

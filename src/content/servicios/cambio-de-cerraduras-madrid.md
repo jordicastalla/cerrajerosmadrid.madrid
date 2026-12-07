@@ -14,7 +14,7 @@ proceso:
   - Hacemos el cambio, comprobamos que todo cierra bien y te entregamos las llaves.
   - Recibes la factura con la garantía por escrito.
 tiposDeCaso: [cambio-cerradura, bombin, alta-seguridad]
-relacionados: [instalacion-de-cerrojos-madrid, reparacion-cierres-metalicos-madrid]
+relacionados: [apertura-de-puertas-madrid, instalacion-de-cerrojos-madrid, reparacion-cierres-metalicos-madrid]
 orden: 1
 updatedAt: 2026-10-07
 ---

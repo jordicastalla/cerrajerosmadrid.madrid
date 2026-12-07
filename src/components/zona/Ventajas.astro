@@ -5,14 +5,15 @@
  * src/data/zona.ts.
  */
 import Icono from '@components/ui/Icono.astro';
-import { ventajas } from '@data/zona';
+import { ventajas, type Presencia } from '@data/zona';
 
 interface Props {
   nombre: string;
+  presencia?: Presencia;
 }
 
-const { nombre } = Astro.props;
-const items = ventajas(nombre);
+const { nombre, presencia } = Astro.props;
+const items = ventajas(nombre, presencia);
 ---
 
 <section class="ventajas tramo" aria-labelledby="ventajas-titulo">

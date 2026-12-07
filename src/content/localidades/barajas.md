@@ -5,6 +5,7 @@
 nombre: Barajas
 status: ready
 cerrajeroPropio: true # «uno de nuestros cerrajeros» trabaja en la zona (dato del cliente)
+dentroDeMadrid: true # barrio/distrito de Madrid capital, no municipio (schema.org: Place dentro de Madrid)
 grupoMapa: este
 ordenMapa: 1
 seoTitle: "Cerrajeros Barajas 24 horas | Urgencias en 20-35 min"

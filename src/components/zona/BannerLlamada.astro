@@ -6,14 +6,16 @@
  */
 import CallButton from '@components/CallButton.astro';
 import { site, telHref } from '@data/site';
+import { frasePresencia, type Presencia } from '@data/zona';
 
 interface Props {
   nombre: string;
   /** Sufijo para data-cta (spec §41) */
   slug: string;
+  presencia?: Presencia;
 }
 
-const { nombre, slug } = Astro.props;
+const { nombre, slug, presencia } = Astro.props;
 ---
 
 <section class="banner" aria-labelledby="banner-titulo">
@@ -24,7 +26,7 @@ const { nombre, slug } = Astro.props;
         Atendemos ahora · 24 horas
       </p>
       <h2 class="banner__titulo" id="banner-titulo">¿Te has quedado fuera en {nombre}?</h2>
-      <p class="banner__texto">Llámanos y cuéntanos qué ha pasado. Uno de nuestros cerrajeros trabaja en {nombre}.</p>
+      <p class="banner__texto">Llámanos y cuéntanos qué ha pasado. {frasePresencia(nombre, presencia)}</p>
     </div>
 
     <div class="banner__accion">

@@ -31,7 +31,9 @@ export function leerEstadoContenido(raiz = process.cwd()) {
     for (const fichero of readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
       const fm = frontmatter(join(dir, fichero));
       const ruta = `${base}${fichero.replace(/\.md$/, '')}/`;
-      const sinCerrajero = coleccion === 'localidades' && fm.cerrajeroPropio !== true;
+      // Sin cerrajero propio ni atención desde la sede (barrios de Madrid), no se indexa
+      const desdeSede = ['sede', 'desde la sede'].includes(fm.tipoPresencia);
+      const sinCerrajero = coleccion === 'localidades' && fm.cerrajeroPropio !== true && !desdeSede;
       if (fm.status !== 'ready' || sinCerrajero) noIndexables.add(ruta);
       if (fm.updatedAt) lastmod.set(ruta, new Date(fm.updatedAt).toISOString());
     }

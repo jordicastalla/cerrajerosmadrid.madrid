@@ -33,7 +33,6 @@ const l = site.legal;
       <nav class="pie__col" aria-label="Servicios">
         <p class="pie__rotulo">Servicios</p>
         <ul>
-          <li><a href="/#apertura-de-puertas">Apertura de puertas</a></li>
           {servicios.map((s) => <li><a href={`/servicios/${s.id}/`}>{s.data.titulo}</a></li>)}
           <li><a href="/#cerrajero-urgente-24-horas">Cerrajero urgente 24 horas</a></li>
         </ul>

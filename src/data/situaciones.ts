@@ -6,6 +6,7 @@
  * «Qué haremos» solo describe lo que la empresa hace de verdad. Sin tiempos
  * de llegada ni precios (spec §40, §42).
  */
+import { rutaApertura } from '@data/site';
 
 export interface Situacion {
   id: string;
@@ -37,7 +38,7 @@ export const situaciones: Situacion[] = [
       'Si la puerta es blindada o acorazada y si echaste la llave al salir.',
       'Algo que acredite tu relación con la vivienda.',
     ],
-    servicio: { href: '/#apertura-de-puertas', texto: 'Apertura de puertas' },
+    servicio: { href: rutaApertura, texto: 'Apertura de puertas en Madrid' },
   },
   {
     id: 'cerradura-falla',

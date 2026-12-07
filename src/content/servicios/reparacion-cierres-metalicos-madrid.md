@@ -13,7 +13,7 @@ proceso:
   - Lo deja arreglado en el acto con las herramientas y los repuestos que lleva en el vehículo.
   - Recibes la factura con la garantía por escrito.
 tiposDeCaso: []
-relacionados: [cambio-de-cerraduras-madrid, instalacion-de-cerrojos-madrid]
+relacionados: [apertura-de-puertas-madrid, cambio-de-cerraduras-madrid, instalacion-de-cerrojos-madrid]
 orden: 3
 updatedAt: 2026-10-22
 ---

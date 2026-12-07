@@ -7,12 +7,29 @@
  * Lo propio de cada zona (intro, barrios, consejo, preguntas locales, casos)
  * sale de su ficha en src/content/localidades/: esto es solo el armazón común.
  */
-import { site } from '@data/site';
+import { site, rutaApertura } from '@data/site';
 import { resenas, mediaTexto } from '@data/resenas';
 
 export interface PreguntaFaq {
   p: string;
   r: string;
+}
+
+/**
+ * Cómo está presente la empresa en la zona (ficha: tipoPresencia). Las 16
+ * zonas tienen cerrajero propio; en Madrid capital hay barrios donde está la
+ * sede y barrios a los que se va desde ella, sin cerrajero propio.
+ */
+export type Presencia = 'cerrajero del equipo' | 'sede' | 'desde la sede';
+
+/** Calle de la sede sin número, para el texto corrido */
+const calleSede = site.legal.calle.replace(/\s+\d+.*$/, '').replace(/^Calle /, 'calle ');
+
+/** Frase corta de presencia para cabeceras, banner y tarjetas */
+export function frasePresencia(nombre: string, presencia: Presencia = 'cerrajero del equipo'): string {
+  if (presencia === 'sede') return `Nuestra sede está en ${nombre}, en la ${calleSede}.`;
+  if (presencia === 'desde la sede') return `Vamos desde nuestra sede de Argüelles, en la ${calleSede}.`;
+  return `Uno de nuestros cerrajeros trabaja en ${nombre}.`;
 }
 
 export type IconoVentaja = 'mapa' | 'reloj' | 'check' | 'puerta' | 'factura' | 'estrella';
@@ -26,13 +43,26 @@ export interface Ventaja {
   externo?: boolean;
 }
 
-export function ventajas(nombre: string): Ventaja[] {
-  const lista: Ventaja[] = [
-    {
+export function ventajas(nombre: string, presencia: Presencia = 'cerrajero del equipo'): Ventaja[] {
+  const cerca: Record<Presencia, Ventaja> = {
+    'cerrajero del equipo': {
       icono: 'mapa',
       titulo: `Cerrajero propio en ${nombre}`,
       texto: `Uno de nuestros cerrajeros trabaja en ${nombre}: es un cerrajero del equipo y está en la propia zona.`,
     },
+    sede: {
+      icono: 'mapa',
+      titulo: `Nuestra sede está en ${nombre}`,
+      texto: `Salimos desde la ${calleSede}, en el propio barrio. Somos un equipo de OpenServi, no un intermediario.`,
+    },
+    'desde la sede': {
+      icono: 'mapa',
+      titulo: 'Desde nuestra sede en Argüelles',
+      texto: `El técnico sale desde la ${calleSede}, en Argüelles. Somos un equipo de OpenServi, no un intermediario.`,
+    },
+  };
+  const lista: Ventaja[] = [
+    cerca[presencia],
     {
       icono: 'reloj',
       titulo: '24 horas, todos los días',
@@ -49,7 +79,7 @@ export function ventajas(nombre: string): Ventaja[] {
       icono: 'puerta',
       titulo: 'Sin romper, si se puede',
       texto: 'Si la puerta se cerró de golpe sin echar la llave, normalmente se abre sin romper la cerradura.',
-      href: '/#apertura-de-puertas',
+      href: rutaApertura,
     },
   ];
 
@@ -109,7 +139,7 @@ export function aMano(nombre: string): { icono: IconoAMano; titulo: string; text
 export function faqsGenerales(
   nombre: string,
   cercanas: string[],
-  opciones: { barrios?: string[]; semilla?: string } = {},
+  opciones: { barrios?: string[]; semilla?: string; presencia?: Presencia } = {},
 ): PreguntaFaq[] {
   const lista = (nombres: string[]) =>
     nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}` : (nombres[0] ?? '');
@@ -158,6 +188,28 @@ export function faqsGenerales(
         },
       ]
     : [{ p: `¿Trabajáis también cerca de ${nombre}?`, r: 'Sí. Trabajamos en las zonas de alrededor aunque no aparezcan en la lista.' }];
+
+  // Barrios de Madrid capital: se va desde la sede, no hay cerrajero propio del barrio
+  const presencia = opciones.presencia ?? 'cerrajero del equipo';
+  if (presencia !== 'cerrajero del equipo') {
+    const desde =
+      presencia === 'sede'
+        ? {
+            p: `¿Dónde estáis en ${nombre}?`,
+            r: `En el propio barrio: nuestra sede está en la ${site.legal.calle.replace(/^Calle /, 'calle ')}. Desde aquí salimos a cualquier hora del día. Llama al ${tel} y cuéntanos qué ha pasado.`,
+          }
+        : {
+            p: `¿Desde dónde venís a ${nombre}?`,
+            r: `Desde nuestra sede de Argüelles, en la ${site.legal.calle.replace(/^Calle /, 'calle ')}. Somos un equipo de OpenServi, sin plataformas ni comisionistas. Llama al ${tel} y cuéntanos qué ha pasado.`,
+          };
+    const alrededor = {
+      p: `¿Trabajáis también cerca de ${nombre}?`,
+      r: cercanas.length
+        ? `Sí. Atendemos en todo Madrid: también en ${L} y en cualquier barrio de alrededor, aunque no salga en la lista.`
+        : 'Sí. Atendemos en todo Madrid, también en los barrios de alrededor aunque no salgan en la lista.',
+    };
+    return [desde, alrededor];
+  }
 
   return [propio[n % propio.length], cerca[(n + 1) % cerca.length]];
 }

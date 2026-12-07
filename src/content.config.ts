@@ -15,8 +15,12 @@ const tiposDeTrabajo = z.enum(['apertura', 'cambio-cerradura', 'cerrojo', 'bombi
 
 /**
  * Localidades: solo existen donde uno de nuestros cerrajeros trabaja en la
- * zona (spec §27). Nacen en draft y pasan a ready cuando cumplen los mínimos
- * de src/lib/gate.ts. El texto se escribe solo con la ficha de la empresa.
+ * zona (spec §27) o, en barrios de Madrid capital, donde se va desde la sede
+ * (2026-12-07): el barrio de la sede (`sede`) y los que se atienden desde ella
+ * (`desde la sede`). Estos no cuentan como «zonas con cerrajero propio» ni
+ * salen en el mapa. Nacen en draft y pasan a ready cuando cumplen los mínimos
+ * de src/lib/gate.ts. El texto se escribe solo con datos de la empresa o
+ * comprobados.
  */
 const localidades = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/localidades' }),
@@ -25,9 +29,12 @@ const localidades = defineCollection({
       nombre: z.string(),
       status: estado,
       cerrajeroPropio: z.boolean(),
-      tipoPresencia: z.literal('cerrajero del equipo').default('cerrajero del equipo'),
-      grupoMapa: z.enum(['noroeste', 'oeste', 'sur', 'sureste', 'este']),
-      ordenMapa: z.number().int().positive(),
+      tipoPresencia: z.enum(['cerrajero del equipo', 'sede', 'desde la sede']).default('cerrajero del equipo'),
+      /** Barrio o distrito de Madrid capital, no un municipio (schema.org: Place dentro de Madrid) */
+      dentroDeMadrid: z.boolean().default(false),
+      /** Solo las zonas con cerrajero propio salen en el mapa esquemático */
+      grupoMapa: z.enum(['noroeste', 'oeste', 'sur', 'sureste', 'este']).optional(),
+      ordenMapa: z.number().int().positive().optional(),
       seoTitle: z.string(),
       seoDescription: z.string(),
       intro: z.string().optional(),
@@ -48,6 +55,14 @@ const localidades = defineCollection({
       imageOgFoco: z.number().min(0).max(1).optional(),
       nearby: z.array(reference('localidades')).default([]),
       updatedAt: z.coerce.date(),
+    }).superRefine((d, ctx) => {
+      // Cerrajero propio = zona del mapa; sede o «desde la sede» = barrio de Madrid sin cerrajero propio
+      if (d.cerrajeroPropio && d.tipoPresencia !== 'cerrajero del equipo')
+        ctx.addIssue({ code: 'custom', message: 'Con cerrajeroPropio: true, tipoPresencia debe ser «cerrajero del equipo»' });
+      if (d.cerrajeroPropio && (!d.grupoMapa || !d.ordenMapa))
+        ctx.addIssue({ code: 'custom', message: 'Las zonas con cerrajero propio necesitan grupoMapa y ordenMapa (salen en el mapa)' });
+      if (d.tipoPresencia !== 'cerrajero del equipo' && !d.dentroDeMadrid)
+        ctx.addIssue({ code: 'custom', message: 'La sede y los barrios atendidos desde ella son de Madrid capital: dentroDeMadrid: true' });
     }),
 });
 
@@ -63,6 +78,8 @@ const servicios = defineCollection({
       resumen: z.string(),
       intro: z.string(),
       proceso: z.array(z.string()).default([]),
+      /** Preguntas frecuentes visibles (con microdatos FAQPage). Solo con datos de la empresa */
+      faqs: z.array(faq).default([]),
       tiposDeCaso: z.array(tiposDeTrabajo).default([]),
       relacionados: z.array(reference('servicios')).default([]),
       image: image().optional(),

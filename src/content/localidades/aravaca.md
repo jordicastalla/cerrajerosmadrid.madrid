@@ -5,6 +5,7 @@
 nombre: Aravaca
 status: ready
 cerrajeroPropio: true # «uno de nuestros cerrajeros» trabaja en la zona (dato del cliente)
+dentroDeMadrid: true # barrio/distrito de Madrid capital, no municipio (schema.org: Place dentro de Madrid)
 grupoMapa: noroeste
 ordenMapa: 1
 seoTitle: "Cerrajeros Aravaca 24 horas | Llegamos en 20-35 min"

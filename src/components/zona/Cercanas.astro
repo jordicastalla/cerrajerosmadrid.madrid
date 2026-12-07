@@ -1,12 +1,14 @@
 ---
 /**
  * «Cerrajeros cerca de <zona>» (v2.3): las zonas próximas de la ficha
- * (`nearby`), todas con cerrajero propio. Puerta de indexación (spec §5):
+ * (`nearby`): con cerrajero propio o, en Madrid capital, barrios atendidos
+ * desde la sede (cada una dice cuál es su caso). Puerta de indexación (spec §5):
  * desde una página indexable solo se enlazan zonas ready; las demás van como
  * texto. Desde una página draft (noindex) se enlazan todas.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icono from '@components/ui/Icono.astro';
+import { frasePresencia } from '@data/zona';
 
 interface Props {
   nombre: string;
@@ -17,13 +19,15 @@ interface Props {
 
 const { nombre, cercanas, indexable } = Astro.props;
 const enlazable = (l: CollectionEntry<'localidades'>) => !indexable || l.data.status === 'ready';
+// En los barrios de Madrid la lista mezcla zonas con cerrajero propio y barrios atendidos desde la sede
+const todasConPropio = cercanas.every((c) => c.data.cerrajeroPropio);
 ---
 
 {
   cercanas.length > 0 && (
     <section class="cercanas tramo tramo--profundo" aria-labelledby="cercanas-titulo">
       <div class="envoltura">
-        <p class="rotulo">También con cerrajero propio</p>
+        <p class="rotulo">{todasConPropio ? 'También con cerrajero propio' : 'También cerca'}</p>
         <h2 class="seccion__titulo" id="cercanas-titulo">
           Cerrajeros cerca de {nombre}
         </h2>
@@ -36,7 +40,7 @@ const enlazable = (l: CollectionEntry<'localidades'>) => !indexable || l.data.st
                   <Icono nombre="mapa" tam={20} />
                 </span>
                 <span class="cercanas__nombre">Cerrajeros en {c.data.nombre}</span>
-                <span class="cercanas__texto">Uno de nuestros cerrajeros trabaja en {c.data.nombre}.</span>
+                <span class="cercanas__texto">{frasePresencia(c.data.nombre, c.data.tipoPresencia)}</span>
               </>
             );
             return (

@@ -1380,6 +1380,8 @@ Decisión del cliente: no se contemplan redirecciones. No implementar mapa de 30
 
 **Excepción (cliente, 2026-10-22):** la página de la web anterior `/reparacion-de-cierres-metalicos-madrid/`, que Google tiene indexada, redirige con 301 a la nueva `/servicios/reparacion-cierres-metalicos-madrid/` (`public/.htaccess`).
 
+**Ampliación (cliente, 2026-12-07):** todas las URLs de la web anterior (34 páginas y 16 entradas de su base de datos WordPress, más los patrones antiguos que salen en los registros de acceso) redirigen con 301, en un solo salto, a su equivalente: zona, servicio o, sin equivalente, la Home. Los rastreos de escáneres siguen en 404. Probado con Apache y mod_rewrite.
+
 ---
 
 # 32. COMPONENTES PRINCIPALES

@@ -23,6 +23,7 @@ Para publicar: `npm run build && npm run audit:strict` y subir el **contenido** 
 |---|---|
 | Datos del negocio (teléfono, perfil de Google, garantía, datos legales) | `src/data/site.ts` |
 | Dominio (con www; la versión sin www redirige en `public/.htaccess`) | `astro.config.mjs` (`site`) |
+| Redirecciones 301 de la web anterior | `public/.htaccess` |
 | Google Analytics 4 y cookies que instala | `src/data/analitica.ts` |
 | Aviso de cookies (bloqueo previo de la analítica) | `src/components/Cookies.astro` |
 | Reseñas literales del perfil de Google | `src/data/resenas.ts` |

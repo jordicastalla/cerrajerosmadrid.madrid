@@ -22,13 +22,22 @@ export const MINIMOS = {
 
 const contarPalabras = (texto = '') => texto.trim().split(/\s+/).filter(Boolean).length;
 
+/**
+ * Localidades con página: las zonas con cerrajero propio y los barrios de
+ * Madrid capital que se atienden desde la sede (tipoPresencia «sede» o
+ * «desde la sede»). Una localidad sin ninguna de las dos cosas no se publica.
+ */
+export const tienePagina = (l: CollectionEntry<'localidades'>) =>
+  l.data.cerrajeroPropio || l.data.tipoPresencia !== 'cerrajero del equipo';
+
 export function faltanParaReady(loc: CollectionEntry<'localidades'>, numCasos: number): string[] {
   const d = loc.data;
   const faltan: string[] = [];
   // El texto propio vive en el cuerpo del .md; si aún no lo hay, cae al campo intro (compatibilidad)
   const textoPropio = (loc.body?.trim() ? loc.body : d.intro) ?? '';
   const palabrasPropias = contarPalabras(textoPropio.replace(/[#>*_`[\]()!-]/g, ' '));
-  if (!d.cerrajeroPropio) faltan.push('cerrajeroPropio: true (sin cerrajero propio no hay página)');
+  if (!tienePagina(loc))
+    faltan.push('cerrajeroPropio: true o, en un barrio de Madrid, tipoPresencia «sede» / «desde la sede»');
   if (numCasos < MINIMOS.casos) faltan.push(`≥ ${MINIMOS.casos} caso(s) real(es) verificado(s) en src/content/casos`);
   if (palabrasPropias < MINIMOS.palabrasIntro)
     faltan.push(`texto propio de ≥ ${MINIMOS.palabrasIntro} palabras en el cuerpo del .md (ahora ${palabrasPropias})`);

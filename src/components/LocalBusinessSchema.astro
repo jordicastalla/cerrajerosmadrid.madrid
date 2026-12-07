@@ -4,10 +4,10 @@
  * para el nombre del sitio en Google). Solo en la Home; el resto de páginas
  * referencian el negocio por @id.
  */
-import { negocio, sitioWeb } from '@lib/schema';
+import { negocio, sitioWeb, type ZonaSchema } from '@lib/schema';
 
 interface Props {
-  zonasReady: string[];
+  zonasReady: ZonaSchema[];
 }
 
 const { zonasReady } = Astro.props;

@@ -10,6 +10,7 @@ import CallButton from '@components/CallButton.astro';
 import EEATBadges from '@components/EEATBadges.astro';
 import InterlinkingGrid from '@components/InterlinkingGrid.astro';
 import CtaFinal from '@components/CtaFinal.astro';
+import Faq from '@components/Faq.astro';
 import { servicio as servicioSchema } from '@lib/schema';
 import { site } from '@data/site';
 
@@ -88,7 +89,6 @@ const relacionados = (await getEntries(d.relacionados)).filter((r) => r.data.sta
             <InterlinkingGrid
               items={[
                 ...relacionados.map((r) => ({ href: `/servicios/${r.id}/`, titulo: `${r.data.titulo} en Madrid`, texto: r.data.resumen })),
-                { href: '/#apertura-de-puertas', titulo: 'Apertura de puertas', texto: 'Si te has quedado fuera de casa, a cualquier hora.' },
               ]}
             />
           </div>
@@ -96,6 +96,8 @@ const relacionados = (await getEntries(d.relacionados)).filter((r) => r.data.sta
       </section>
     )
   }
+
+  {d.faqs.length > 0 && <Faq faqs={d.faqs} titulo={`Preguntas frecuentes: ${d.titulo.toLowerCase()}`} id="preguntas" />}
 
   <CtaFinal cta={`final-${entrada.id}`} />
 </Layout>
