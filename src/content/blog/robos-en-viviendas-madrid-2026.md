@@ -1,6 +1,6 @@
 ---
-# La introducción (hasta el primer «##») es del cliente, literal: no corregir ni
-# tocar sin que lo pida. El resto se simplificó el 2026-12-31 a petición suya,
+# La introducción (hasta el primer «##») es del cliente, con tres faltas corregidas
+# a petición suya: no tocarla más sin que lo pida. El resto se simplificó el 2026-12-31 a petición suya,
 # solo con datos contrastados (fuentes al final del texto).
 titulo: "Robos en viviendas en la Comunidad de Madrid en 2026: lo que dicen los datos (y lo que esconde el titular)"
 status: ready
@@ -17,13 +17,13 @@ relacionados: [instalacion-de-cerrojos-madrid, cambio-de-cerraduras-madrid, aper
 
 Actualizado el 31 de diciembre de 2026 con el último Balance de Criminalidad oficial publicado (enero–septiembre de 2026).
 
-Hoy termina 2026, y el titular rápido sobre seguridad en Madrid suena tranquilizador: los robos con fuerza caen un 7,5 % en nuestra província. Pero cuando uno baja al desglose del Ministerio del Interior y separa los pisos y chalets de los comercios, la foto cambia bastante.
+Hoy termina 2026, y el titular rápido sobre seguridad en Madrid suena tranquilizador: los robos con fuerza caen un 7,5 % en nuestra provincia. Pero cuando uno baja al desglose del Ministerio del Interior y separa los pisos y chalets de los comercios, la foto cambia bastante.
 
 En el conjunto de la **Comunidad de Madrid**, entre enero y septiembre de 2026 se han denunciado **6.120 robos con fuerza en domicilios**, frente a los **6.139** del mismo periodo de 2025 (**−0,3 %**), según los datos provisionales del Balance de Criminalidad del tercer trimestre de 2026 (publicado el 10 de diciembre). Dicho sin rodeos: las viviendas se han quedado casi igual que el año pasado, mientras que en el conjunto de España han bajado un **4,7 %** (de 54.993 a 52.420).
 
-El problema viene si le echas un ojo solo **Madrid capital.** Los robos en casas han **subido un 3,6 %** !!! Ya suponen casi el **55 %** de todos los de la Comunidad.
+El problema viene si le echas un ojo solo a **Madrid capital.** Los robos en casas han **subido un 3,6 %** !!! Ya suponen casi el **55 %** de todos los de la Comunidad.
 
-Todo y ser cifras provisionales del tercer trimestre de 2026, la tendencia es clara.
+Aunque son cifras provisionales del tercer trimestre de 2026, la tendencia es clara.
 
 ## Entonces, ¿bajan los robos o no?
 
