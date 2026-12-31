@@ -18,6 +18,8 @@ interface Props {
   noindex?: boolean;
   /** Sin canonical ni og:url (página de error) */
   sinCanonical?: boolean;
+  /** Noticia del blog: og:type article con sus fechas */
+  articulo?: { publicado: Date; actualizado: Date };
   /** Bloques JSON-LD adicionales (Service, BreadcrumbList…) */
   schemas?: unknown[];
 }
@@ -32,6 +34,7 @@ const {
   imagenAlto,
   noindex = false,
   sinCanonical = false,
+  articulo,
   schemas = [],
 } = Astro.props;
 ---
@@ -55,6 +58,7 @@ const {
       imagenAlto={imagenAlto}
       noindex={noindex}
       sinCanonical={sinCanonical}
+      articulo={articulo}
     />
 
     <!-- Solo se precarga la fuente de los titulares (spec §24) -->

@@ -1,0 +1,207 @@
+---
+/**
+ * Portada del blog (2026-12-31): las noticias publicadas, de la más nueva a la
+ * más antigua. La primera va en grande.
+ */
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '@layouts/Layout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import CtaFinal from '@components/CtaFinal.astro';
+import { absoluta } from '@data/site';
+import { fechaIso, fechaLarga } from '@data/fechas';
+import { ID_NEGOCIO } from '@lib/schema';
+
+const ruta = '/blog/';
+const titulo = 'Blog de cerrajería y seguridad en casa | OpenServi';
+const descripcion =
+  'Consejos de cerrajeros para que tu casa sea más segura: cerrojos, cerraduras, robos en viviendas y qué hacer en cada caso. Explicado fácil, sin tecnicismos.';
+
+const noticias = (await getCollection('blog', (n) => n.data.status === 'ready')).sort(
+  (a, b) => b.data.publicado.getTime() - a.data.publicado.getTime(),
+);
+
+const schemaBlog = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': absoluta(`${ruta}#blog`),
+  name: 'Blog de OpenServi',
+  description: descripcion,
+  url: absoluta(ruta),
+  inLanguage: 'es',
+  publisher: { '@id': ID_NEGOCIO },
+  blogPost: noticias.map((n) => ({ '@id': absoluta(`${ruta}${n.id}/#noticia`) })),
+};
+---
+
+<Layout titulo={titulo} descripcion={descripcion} ruta={ruta} noindex={noticias.length === 0} schemas={[schemaBlog]}>
+  <Breadcrumbs
+    items={[
+      { nombre: 'Inicio', ruta: '/' },
+      { nombre: 'Blog', ruta },
+    ]}
+  />
+
+  <section class="cabeza-blog">
+    <div class="envoltura">
+      <p class="rotulo">Blog</p>
+      <h1 class="titular cabeza-blog__h1 metal">Tu casa, más segura</h1>
+      <p class="cabeza-blog__intro">
+        Noticias y consejos de cerrajeros sobre puertas, cerrojos y cerraduras. Explicado fácil, para que lo entienda cualquiera.
+      </p>
+    </div>
+  </section>
+
+  <div class="claro">
+    <section class="tramo envoltura" aria-labelledby="noticias-titulo">
+      <h2 class="solo-lector" id="noticias-titulo">Últimas noticias</h2>
+      <ul class="noticias">
+        {
+          noticias.map((n, i) => (
+            <li class:list={['tarjeta noticia', { 'noticia--grande': i === 0 }]}>
+              <Image
+                src={n.data.image}
+                alt=""
+                widths={[400, 640, 900]}
+                sizes={i === 0 ? '(min-width: 860px) 24rem, 92vw' : '(min-width: 700px) 22rem, 92vw'}
+                class="noticia__foto"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+              <div class="noticia__texto">
+                <time datetime={fechaIso(n.data.publicado)}>{fechaLarga(n.data.publicado)}</time>
+                <h3>
+                  <a href={`${ruta}${n.id}/`}>{n.data.titulo}</a>
+                </h3>
+                <p>{n.data.resumen}</p>
+                <span class="noticia__leer" aria-hidden="true">
+                  Leer la noticia →
+                </span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <CtaFinal cta="final-blog" />
+</Layout>
+
+<style>
+  .cabeza-blog {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(40rem 24rem at 85% 20%, rgb(212 175 55 / 0.12), transparent 62%),
+      var(--obsidiana-profunda);
+  }
+
+  .cabeza-blog__h1 {
+    margin-top: 0.9rem;
+    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.3rem);
+  }
+
+  .cabeza-blog__intro {
+    margin-top: 1.1rem;
+    max-width: 40rem;
+    font-size: 1.15rem;
+    color: var(--plata);
+  }
+
+  .noticias {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .noticia {
+    display: grid;
+    align-content: start;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .noticia :global(.noticia__foto) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    /* La cerradura queda en la mitad de abajo de las fotos de puertas */
+    object-position: 50% 62%;
+  }
+
+  .noticia__texto {
+    padding: 1.5rem;
+  }
+
+  .noticia time {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--oro-texto);
+  }
+
+  .noticia h3 {
+    margin-top: 0.5rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  .noticia h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Toda la tarjeta es el enlace del titular */
+  .noticia h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .noticia h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--oro-texto);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .noticia__texto p {
+    margin-top: 0.75rem;
+    color: var(--pizarra);
+  }
+
+  .noticia__leer {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-weight: 650;
+    color: var(--obsidiana);
+    border-bottom: 2px solid var(--oro-texto);
+  }
+
+  .noticia--grande {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 860px) {
+    .noticia--grande {
+      grid-template-columns: 24rem 1fr;
+    }
+
+    .noticia--grande :global(.noticia__foto) {
+      aspect-ratio: auto;
+      max-height: 26rem;
+    }
+
+    .noticia--grande .noticia__texto {
+      align-self: center;
+      padding: 2.25rem 2.5rem;
+    }
+
+    .noticia--grande h3 {
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+    }
+  }
+</style>

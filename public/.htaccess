@@ -37,13 +37,15 @@ DirectoryIndex index.html
   RewriteRule ^(como-se-cambia-la-cerradura-de-una-puerta|como-se-llama-donde-se-mete-la-llave-para-abrir-una-puerta|cuanto-cuesta-cambiar-el-bombin-de-la-cerradura-de-tu-casa|cuanto-cuesta-cambiar-la-cerradura-de-una-puerta|cuanto-tiempo-se-tarda-en-cambiar-una-cerradura|que-son-las-cerraduras-antibumping|que-tipo-de-cerradura-es-la-mas-segura)/?$ https://www.cerrajerosmadrid.madrid/servicios/cambio-de-cerraduras-madrid/ [R=301,L,NC]
   RewriteRule ^5-consejos-para-mejorar-la-seguridad-de-tu-negocio/?$ https://www.cerrajerosmadrid.madrid/servicios/instalacion-de-cerrojos-madrid/ [R=301,L,NC]
 
-  # Sin equivalente: zonas que ya no tienen página, «Madrid» genéricas, blog,
-  # archivos, contacto y desahucios → Home. /servicios/ y /cerrajeros/ no tienen
-  # índice (sin redirección darían 403)
+  # Archivos del blog antiguo (paginación, categorías, autor, meses) → blog nuevo.
+  # /blog/ y /blog/<noticia>/ son páginas actuales: no se redirigen
+  RewriteRule ^(blog/page/[0-9]+/?|category/.+|author/.+|20[0-9]{2}/[0-9]{2}(/.*)?)$ https://www.cerrajerosmadrid.madrid/blog/ [R=301,L,NC]
+
+  # Sin equivalente: zonas que ya no tienen página, «Madrid» genéricas,
+  # contacto y desahucios → Home. /servicios/ y /cerrajeros/ no tienen índice
+  # (sin redirección darían 403)
   RewriteRule ^cerrajeros-[a-z0-9-]+/?$ https://www.cerrajerosmadrid.madrid/ [R=301,L,NC]
   RewriteRule ^(autoridades-lanzan-alerta-por-cerrajeros-abusivos|como-elegir-un-buen-cerrajero|cual-es-la-mejor-puerta-para-tu-hogar|contacto|desahucios-madrid|mapa-web|servicios|cerrajeros)/?$ https://www.cerrajerosmadrid.madrid/ [R=301,L,NC]
-  RewriteRule ^(blog|category|author)(/.*)?$ https://www.cerrajerosmadrid.madrid/ [R=301,L,NC]
-  RewriteRule ^20[0-9]{2}/[0-9]{2}(/.*)?$ https://www.cerrajerosmadrid.madrid/ [R=301,L]
   RewriteRule ^personalizar-cookies/?$ https://www.cerrajerosmadrid.madrid/politica-de-cookies/ [R=301,L,NC]
 
   # Mapas del sitio: el de WordPress y /sitemap.xml → el índice actual

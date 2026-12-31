@@ -18,6 +18,8 @@ interface Props {
   noindex?: boolean;
   /** Sin canonical ni og:url (página de error) */
   sinCanonical?: boolean;
+  /** Noticia del blog: og:type article con sus fechas */
+  articulo?: { publicado: Date; actualizado: Date };
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   imagenAlto = 630,
   noindex = false,
   sinCanonical = false,
+  articulo,
 } = Astro.props;
 
 const canonical = absoluta(ruta);
@@ -48,7 +51,9 @@ const ogImagen = absoluta(imagen);
 }
 {site.verificacionGoogle && <meta name="google-site-verification" content={site.verificacionGoogle} />}
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={articulo ? 'article' : 'website'} />
+{articulo && <meta property="article:published_time" content={articulo.publicado.toISOString()} />}
+{articulo && <meta property="article:modified_time" content={articulo.actualizado.toISOString()} />}
 <meta property="og:locale" content="es_ES" />
 <meta property="og:site_name" content={site.nombre} />
 <meta property="og:title" content={titulo} />

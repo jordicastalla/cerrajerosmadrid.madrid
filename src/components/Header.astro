@@ -2,7 +2,7 @@
 /**
  * Cabecera (spec §21): logo, navegación corta y teléfono. «Servicios» es un
  * desplegable con enlace directo a cada servicio (no hay página de servicios).
- * El menú se reduce a lo esencial: Servicios, Quiénes somos y Opiniones.
+ * El menú se reduce a lo esencial: Servicios, Quiénes somos, Opiniones y Blog.
  * En móvil, menú en un <dialog> (sin dependencias).
  */
 import { getCollection } from 'astro:content';
@@ -27,9 +27,12 @@ const servicios = [
 const enlaces = [
   { href: '/quienes-somos/', nombre: 'Quiénes somos' },
   { href: '/opiniones/', nombre: 'Opiniones' },
+  { href: '/blog/', nombre: 'Blog' },
 ];
 
-const actual = (href: string) => (href === ruta ? 'page' : undefined);
+// Dentro de una noticia, «Blog» queda marcado como sección actual
+const actual = (href: string) =>
+  href === ruta ? 'page' : href === '/blog/' && ruta.startsWith(href) ? 'true' : undefined;
 const enServicio = ruta.startsWith('/servicios/');
 ---
 
@@ -182,7 +185,7 @@ const enServicio = ruta.startsWith('/servicios/');
   }
 
   .cabecera__nav a:hover,
-  .cabecera__nav a[aria-current='page'],
+  .cabecera__nav a[aria-current],
   .desplegable__boton:hover,
   .desplegable__boton.es-actual,
   .desplegable__boton[aria-expanded='true'] {

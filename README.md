@@ -30,6 +30,7 @@ Para publicar: `npm run build && npm run audit:strict` y subir el **contenido** 
 | Situaciones del triaje «¿Qué te ha pasado?» | `src/data/situaciones.ts` |
 | Fichas de las 16 localidades | `src/content/localidades/*.md` |
 | Páginas de servicio | `src/content/servicios/*.md` |
+| Noticias del blog (una por fichero; el nombre es su URL, `/blog/<nombre>/`) | `src/content/blog/*.md`; fotos en `src/assets/blog/` (portada) y `public/blog/` (dentro del texto). Tras cambiar la portada: `npm run og` |
 | Trabajos reales (fotos verificadas) | `src/content/casos/` (formato en `_LEEME.md`) |
 | Mínimos para indexar una localidad | `src/lib/gate.ts` |
 | Paleta, tipografías y reglas de contraste | `src/styles/global.css` |

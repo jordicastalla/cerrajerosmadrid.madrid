@@ -112,6 +112,33 @@ export function paginaSobreNosotros(opts: { nombre: string; descripcion: string;
   };
 }
 
+/** Noticia del blog. El autor y el editor son la empresa, por su @id */
+export function noticia(opts: {
+  titulo: string;
+  descripcion: string;
+  ruta: string;
+  imagen: string;
+  publicado: Date;
+  actualizado: Date;
+}) {
+  const empresa = { '@type': 'Organization', '@id': ID_NEGOCIO, name: site.nombre, url: absoluta('/') };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': absoluta(`${opts.ruta}#noticia`),
+    headline: opts.titulo,
+    description: opts.descripcion,
+    url: absoluta(opts.ruta),
+    mainEntityOfPage: absoluta(opts.ruta),
+    image: [absoluta(opts.imagen)],
+    datePublished: opts.publicado.toISOString(),
+    dateModified: opts.actualizado.toISOString(),
+    inLanguage: 'es',
+    author: empresa,
+    publisher: { ...empresa, logo: { '@type': 'ImageObject', url: absoluta(site.logo) } },
+  };
+}
+
 export interface Miga {
   nombre: string;
   ruta: string;

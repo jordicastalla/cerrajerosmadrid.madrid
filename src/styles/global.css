@@ -234,6 +234,14 @@
     color: transparent;
   }
 
+  /* El degradado llega hasta las colas de «g», «p» y «q», que si no salen
+     cortadas. El margen negativo compensa: no cambia el alto de nada */
+  .metal,
+  .dorado {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
   /* Rótulo con diente de llave delante */
   .rotulo {
     display: inline-flex;

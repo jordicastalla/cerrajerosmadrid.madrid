@@ -71,6 +71,7 @@ v2.2 prevalece sobre cualquier sección de v2.1 que la contradiga. Las secciones
 | 15, 16 | **Datos legales nuevos:** titular CerrajerosMadrid.Madrid · Calle Benito Gutiérrez 17, 28008 Madrid · info@cerrajerosmadrid.madrid · 912 918 462 · cerrajerosmadrid.madrid. Sustituyen a los de §16 (y al teléfono legal de §15). El cliente no ha facilitado NIF (`TODO-CLIENTE`). **Actualización 2026-12-07:** NIF 47455514M (persona física), en el aviso legal y la privacidad; falta el nombre del titular. |
 | 23, 24 | **Logotipos definitivos** (`src/assets/marca/`): horizontal en la cabecera, vertical en el pie, emblema circular en la portada, «Quiénes Somos», CTA final, 404, favicon e iconos. Sustituyen al emblema provisional en SVG. |
 | 23 | **Perfil de Madrid**: la ilustración dorada del cliente (`marca/skyline-original.webp`), pasada a SVG de 5 tonos con potrace (`npm run skyline`), sustituye al perfil de bloques en la portada y en el pie. |
+| 6, 21, 22 | **Blog** (cliente, 2026-12-31): `/blog/` y `/blog/<noticia>/`, en el menú y el pie. JSON-LD `Blog` y `BlogPosting` con la empresa como autora. Los datos que se citan llevan su fuente. Los archivos del blog antiguo (`/blog/page/N/`, categorías, autor, meses) redirigen a `/blog/`. |
 | Anexo C | Dominio confirmado: `https://www.cerrajerosmadrid.madrid`, con www (decisión del cliente, 2026-10-09; antes sin www). La versión sin www redirige con 301 desde `public/.htaccess`. |
 
 ## Resumen de cambios v2

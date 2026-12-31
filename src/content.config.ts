@@ -108,4 +108,29 @@ const casos = defineCollection({
     }),
 });
 
-export const collections = { localidades, servicios, casos };
+/**
+ * Blog (2026-12-31). Cada noticia es un .md; el nombre del fichero es su URL
+ * (/blog/<fichero>/). Los datos que se citan llevan su fuente al final del
+ * texto. En draft no se genera la página.
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      status: estado,
+      seoTitle: z.string(),
+      seoDescription: z.string(),
+      /** Una o dos frases para la tarjeta del listado */
+      resumen: z.string(),
+      publicado: z.coerce.date(),
+      updatedAt: z.coerce.date(),
+      image: image(),
+      imageAlt: z.string(),
+      /** Altura (0-1) del recorte horizontal para compartir (npm run og) */
+      imageOgFoco: z.number().min(0).max(1).optional(),
+      relacionados: z.array(reference('servicios')).default([]),
+    }),
+});
+
+export const collections = { localidades, servicios, casos, blog };

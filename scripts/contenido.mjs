@@ -13,6 +13,7 @@ export const SIEMPRE_NOINDEX = ['/aviso-legal/', '/politica-de-privacidad/', '/p
 const COLECCIONES = [
   ['localidades', '/cerrajeros/'],
   ['servicios', '/servicios/'],
+  ['blog', '/blog/'],
 ];
 
 export function frontmatter(ruta) {
@@ -38,6 +39,11 @@ export function leerEstadoContenido(raiz = process.cwd()) {
       if (fm.updatedAt) lastmod.set(ruta, new Date(fm.updatedAt).toISOString());
     }
   }
+
+  // El listado del blog cambia cuando cambia su última noticia publicada; sin noticias, no se indexa
+  const noticias = [...lastmod].filter(([r]) => r.startsWith('/blog/') && !noIndexables.has(r)).map(([, f]) => f);
+  if (noticias.length) lastmod.set('/blog/', noticias.sort().at(-1));
+  else noIndexables.add('/blog/');
 
   return { noIndexables, lastmod };
 }
